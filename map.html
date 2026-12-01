@@ -383,5 +383,136 @@
   addNetworkPreview();
 })();
 </script>
+<!-- Module 2：白信封開場＋淺藍地圖窗 -->
+<style>
+  body {
+    background: #d3e8f5 !important;
+  }
+
+  #map {
+    position: fixed !important;
+    inset: 14px !important;
+    width: auto !important;
+    height: auto !important;
+    box-sizing: border-box;
+    border: 7px solid #f1faff;
+    border-radius: 20px;
+    box-shadow: 0 8px 26px #294f7133;
+    overflow: hidden;
+  }
+
+  #m2-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 20px;
+    background: radial-gradient(ellipse at 50% 25%, #e1f2fc, #99c5e1);
+    color: #274c68;
+    font-family: "Songti TC", "PMingLiU", serif;
+    transition: opacity .4s ease;
+  }
+
+  #m2-envelope {
+    position: relative;
+    isolation: isolate;
+    width: min(360px, 82vw);
+    aspect-ratio: 1.65;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: #ddeaf3;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    perspective: 700px;
+    box-shadow: 0 18px 45px #294f7140;
+  }
+
+  #m2-envelope:focus-visible {
+    outline: 3px solid #274c68;
+    outline-offset: 6px;
+  }
+
+  #m2-envelope span { position: absolute; }
+
+  #m2-letter {
+    inset: 12% 9% 8%;
+    z-index: 1;
+    padding-top: 16px;
+    background: #fffdf6;
+    transition: transform .48s .22s ease;
+  }
+
+  #m2-pocket {
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    background: linear-gradient(135deg, #fff, #edf5fa);
+    clip-path: polygon(0 0, 50% 46%, 100% 0, 100% 100%, 0 100%);
+  }
+
+  #m2-flap {
+    inset: 0 0 auto;
+    height: 48%;
+    z-index: 3;
+    background: #fff;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: transform .42s ease;
+  }
+
+  #m2-cover {
+    inset: 47% 0 0;
+    z-index: 4;
+    display: grid;
+    align-content: center;
+    gap: 6px;
+    font-size: clamp(20px, 5vw, 29px);
+  }
+
+  #m2-cover small { font-size: 15px; letter-spacing: .24em; }
+  #m2-intro.opening #m2-flap { transform: rotateX(176deg); }
+  #m2-intro.opening #m2-letter { transform: translateY(-53%); }
+  #m2-intro.leaving { opacity: 0; pointer-events: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    #m2-intro, #m2-flap, #m2-letter { transition: none; }
+  }
+</style>
+
+<section id="m2-intro" aria-label="田野筆記開場">
+  <button id="m2-envelope" type="button" aria-label="拆開信封，進入東涌村落地圖">
+    <span id="m2-letter" aria-hidden="true">沿着一頁筆記，走回一座村落。</span>
+    <span id="m2-pocket" aria-hidden="true"></span>
+    <span id="m2-flap" aria-hidden="true"></span>
+    <span id="m2-cover" aria-hidden="true">
+      <strong>1992 東涌村落</strong>
+      <small>田野筆記</small>
+    </span>
+  </button>
+  <div>點一下，拆開這封信</div>
+</section>
+
+<script>
+(() => {
+  const intro = document.getElementById('m2-intro');
+  const envelope = document.getElementById('m2-envelope');
+  envelope.addEventListener('click', () => {
+    envelope.disabled = true;
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    intro.classList.add('opening');
+    setTimeout(() => {
+      intro.classList.add('leaving');
+      setTimeout(() => {
+        intro.remove();
+        window.dispatchEvent(new Event('resize'));
+      }, reduceMotion ? 0 : 400);
+    }, reduceMotion ? 0 : 740);
+  }, { once: true });
+})();
+</script>	
 	</body>
 </html>
