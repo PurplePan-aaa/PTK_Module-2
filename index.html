@@ -234,5 +234,154 @@
             }
         });
         </script>        
-    </body>
+<!-- Module 2：淺藍色地圖外觀 -->
+<style>
+  #module2-title-card {
+    position: fixed;
+    top: 14px;
+    left: 58px;
+    z-index: 1100;
+    box-sizing: border-box;
+    max-width: min(390px, calc(100vw - 120px));
+    padding: 12px 16px;
+    border: 1px solid #b9d8e9;
+    border-radius: 14px;
+    background: rgba(240, 249, 253, 0.96);
+    color: #173c56;
+    box-shadow: 0 4px 18px rgba(23, 60, 86, 0.14);
+    pointer-events: none;
+  }
+
+  #module2-title-card .module-number {
+    margin: 0 0 4px;
+    font: 600 11px/1.3 system-ui, sans-serif;
+    letter-spacing: 0.14em;
+    color: #346681;
+  }
+
+  #module2-title-card h1 {
+    margin: 0;
+    font: 600 clamp(17px, 3vw, 25px)/1.3
+      "Songti TC", "Noto Serif TC", "PMingLiU", serif;
+  }
+
+  #module2-title-card .module-hint {
+    margin: 6px 0 0;
+    font: 13px/1.5 system-ui, sans-serif;
+  }
+
+  #map .leaflet-popup-content-wrapper,
+  #map .leaflet-popup-tip {
+    background: #edf7fd;
+    color: #173c56;
+  }
+
+  #map .leaflet-popup-content {
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  #map .leaflet-popup-content td,
+  #map .leaflet-popup-content th {
+    padding: 5px 7px;
+    vertical-align: top;
+  }
+
+  #map .leaflet-popup-content a {
+    color: #195779;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 520px) {
+    #module2-title-card {
+      top: 10px;
+      padding: 9px 11px;
+    }
+
+    #module2-title-card .module-hint {
+      display: none;
+    }
+  }
+</style>
+
+<header id="module2-title-card">
+  <p class="module-number">MODULE 2 · 東涌七村</p>
+  <h1>從田野筆記到數位村落地圖</h1>
+  <p class="module-hint">點選村落，查看關鍵詞、搭配詞與共現網絡。</p>
+</header>
+		<!-- Module 2：在村落彈窗內嵌入 VOSviewer -->
+<style>
+  #map .module2-network-preview {
+    margin-top: 10px;
+  }
+
+  #map .module2-network-preview iframe {
+    display: block;
+    width: min(440px, calc(100vw - 100px));
+    max-width: 100%;
+    height: 280px;
+    box-sizing: border-box;
+    border: 1px solid #b9d8e9;
+    border-radius: 10px;
+    background: #fff;
+  }
+
+  #map .module2-network-preview strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #173c56;
+  }
+</style>
+
+<script>
+(() => {
+  const mapElement = document.getElementById('map');
+  if (!mapElement) return;
+
+  function addNetworkPreview() {
+    for (const popup of mapElement.querySelectorAll('.leaflet-popup-content')) {
+      if (popup.querySelector('.module2-network-preview')) continue;
+
+      const links = [...popup.querySelectorAll('a[href]')];
+      const candidates = [
+        ...links.map(link => link.href),
+        ...(popup.textContent.match(/https:\/\/app\.vosviewer\.com\/[^\s<>"']+/g) || [])
+      ];
+
+      let networkUrl;
+      for (const candidate of candidates) {
+        try {
+          const url = new URL(candidate);
+          if (url.origin === 'https://app.vosviewer.com' && url.searchParams.has('json')) {
+            networkUrl = url.href;
+            break;
+          }
+        } catch {
+          // Ignore text that is not a valid URL.
+        }
+      }
+      if (!networkUrl) continue;
+
+      const preview = document.createElement('section');
+      preview.className = 'module2-network-preview';
+
+      const title = document.createElement('strong');
+      title.textContent = '詞語共現網絡';
+
+      const frame = document.createElement('iframe');
+      frame.title = '此村落的 VOSviewer 詞語共現網絡';
+      frame.src = networkUrl;
+      frame.allowFullscreen = true;
+
+      preview.append(title, frame);
+      popup.append(preview);
+    }
+  }
+
+  const observer = new MutationObserver(addNetworkPreview);
+  observer.observe(mapElement, { childList: true, subtree: true });
+  addNetworkPreview();
+})();
+</script>
+	</body>
 </html>
