@@ -383,120 +383,6 @@
   addNetworkPreview();
 })();
 </script>
-<!-- Module 2：白信封開場＋淺藍地圖窗 -->
-<style>
-  body {
-    background: #d3e8f5 !important;
-  }
-
-  #map {
-    position: fixed !important;
-    inset: 14px !important;
-    width: auto !important;
-    height: auto !important;
-    box-sizing: border-box;
-    border: 7px solid #f1faff;
-    border-radius: 20px;
-    box-shadow: 0 8px 26px #294f7133;
-    overflow: hidden;
-  }
-
-  #m2-intro {
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    display: grid;
-    place-content: center;
-    justify-items: center;
-    gap: 20px;
-    background: radial-gradient(ellipse at 50% 25%, #e1f2fc, #99c5e1);
-    color: #274c68;
-    font-family: "Songti TC", "PMingLiU", serif;
-    transition: opacity .4s ease;
-  }
-
-  #m2-envelope {
-    position: relative;
-    isolation: isolate;
-    width: min(360px, 82vw);
-    aspect-ratio: 1.65;
-    padding: 0;
-    border: 0;
-    border-radius: 8px;
-    background: #ddeaf3;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
-    perspective: 700px;
-    box-shadow: 0 18px 45px #294f7140;
-  }
-
-  #m2-envelope:focus-visible {
-    outline: 3px solid #274c68;
-    outline-offset: 6px;
-  }
-
-  #m2-envelope span { position: absolute; }
-
-  #m2-letter {
-    inset: 12% 9% 8%;
-    z-index: 1;
-    padding-top: 16px;
-    background: #fffdf6;
-    transition: transform .48s .22s ease;
-  }
-
-  #m2-pocket {
-    inset: 0;
-    z-index: 2;
-    border-radius: inherit;
-    background: linear-gradient(135deg, #fff, #edf5fa);
-    clip-path: polygon(0 0, 50% 46%, 100% 0, 100% 100%, 0 100%);
-  }
-
-  #m2-flap {
-    inset: 0 0 auto;
-    height: 48%;
-    z-index: 3;
-    background: #fff;
-    clip-path: polygon(0 0, 100% 0, 50% 100%);
-    transform-origin: top;
-    transition: transform .42s ease;
-  }
-
-  #m2-cover {
-    inset: 47% 0 0;
-    z-index: 4;
-    display: grid;
-    align-content: center;
-    gap: 6px;
-    font-size: clamp(20px, 5vw, 29px);
-  }
-
-  #m2-cover small { font-size: 15px; letter-spacing: .24em; }
-  #m2-intro.opening #m2-flap { transform: rotateX(176deg); }
-  #m2-intro.opening #m2-letter { transform: translateY(-53%); }
-  #m2-intro.leaving { opacity: 0; pointer-events: none; }
-
-  @media (prefers-reduced-motion: reduce) {
-    #m2-intro, #m2-flap, #m2-letter { transition: none; }
-  }
-</style>
-
-<section id="m2-intro" aria-label="田野筆記開場">
-  <button id="m2-envelope" type="button" aria-label="拆開信封，進入東涌村落地圖">
-    <span id="m2-letter" aria-hidden="true">沿着一頁筆記，走回一座村落。</span>
-    <span id="m2-pocket" aria-hidden="true"></span>
-    <span id="m2-flap" aria-hidden="true"></span>
-    <span id="m2-cover" aria-hidden="true">
-      <strong>1992 東涌村落</strong>
-      <small>田野筆記</small>
-    </span>
-  </button>
-  <div>點一下，拆開這封信</div>
-</section>
-
-<script>
 (() => {
   const intro = document.getElementById('m2-intro');
   const envelope = document.getElementById('m2-envelope');
@@ -514,5 +400,194 @@
   }, { once: true });
 })();
 </script>	
+<!-- Module 2：左側村落資料＋右側地圖 -->
+<style>
+  body {
+    margin: 0;
+    background: #e9f5fc;
+  }
+
+  #m2-layout {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    grid-template-columns: minmax(270px, 32%) minmax(0, 1fr);
+    gap: 10px;
+    padding: 8px;
+    box-sizing: border-box;
+    background: #deedf7;
+  }
+
+  #m2-sidebar,
+  #m2-map-pane {
+    min-width: 0;
+    min-height: 0;
+    border: 1px solid #b9d8e9;
+    border-radius: 14px;
+    background: #f5fbff;
+  }
+
+  #m2-sidebar {
+    overflow: auto;
+    padding: 16px;
+    color: #173c56;
+    font: 14px/1.6 system-ui, sans-serif;
+  }
+
+  #m2-sidebar h2 { margin: 0 0 10px; font-size: 19px; }
+  #m2-sidebar p { margin: 0 0 12px; }
+
+  #m2-sidebar dl { margin: 0; }
+  #m2-sidebar dt { font-weight: 650; }
+  #m2-sidebar dd {
+    margin: 0 0 10px;
+    overflow-wrap: anywhere;
+  }
+
+  #m2-sidebar h3 { margin: 14px 0 6px; font-size: 15px; }
+  #m2-sidebar iframe {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 245px;
+    border: 1px solid #b9d8e9;
+    border-radius: 9px;
+    background: white;
+  }
+
+  #m2-sidebar a { color: #195779; }
+
+  #m2-map-pane {
+    position: relative;
+    overflow: hidden;
+  }
+
+  #m2-map-pane > #map {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  /* 外層首頁已有標題；村落資料改在側欄顯示。 */
+  #module2-title-card,
+  #map .leaflet-popup.m2-in-sidebar {
+    display: none !important;
+  }
+
+  @media (max-width: 650px) {
+    #m2-layout {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(0, 52%) minmax(0, 1fr);
+    }
+    #m2-map-pane { grid-row: 1; }
+    #m2-sidebar { grid-row: 2; }
+  }
+</style>
+
+<script>
+(() => {
+  const mapNode = document.getElementById('map');
+  if (!mapNode || document.getElementById('m2-layout')) return;
+
+  const layout = document.createElement('div');
+  layout.id = 'm2-layout';
+  layout.innerHTML = `
+    <aside id="m2-sidebar" aria-labelledby="m2-side-title">
+      <h2 id="m2-side-title">村落田野筆記</h2>
+      <div id="m2-side-content"><p>點選地圖上的村落，查看詞語和共現網絡。</p></div>
+    </aside>
+    <div id="m2-map-pane"></div>
+  `;
+
+  mapNode.before(layout);
+  layout.querySelector('#m2-map-pane').append(mapNode);
+  const title = layout.querySelector('#m2-side-title');
+  const content = layout.querySelector('#m2-side-content');
+
+  function updateSidebar() {
+    const popups = mapNode.querySelectorAll('.leaflet-popup-content');
+    const popup = popups[popups.length - 1];
+    if (!popup || popup.dataset.m2Shown) return;
+
+    const fields = {};
+    for (const row of popup.querySelectorAll('tr')) {
+      const cells = row.querySelectorAll('th, td');
+      if (cells.length < 2) continue;
+      const label = cells[0].textContent.trim().toLowerCase().replace(/[:：]$/, '');
+      fields[label] = cells[1].textContent.trim();
+    }
+
+    const candidates = [
+      ...Array.from(popup.querySelectorAll('a[href]'), a => a.href),
+      ...(popup.textContent.match(/https:\/\/app\.vosviewer\.com\/[^\s<>"']+/g) || [])
+    ];
+    const url = candidates.find(value => {
+      try {
+        const u = new URL(value);
+        return u.origin === 'https://app.vosviewer.com' && u.searchParams.has('json');
+      } catch {
+        return false;
+      }
+    });
+
+    const village = fields.village || fields['村落'] || fields['村名'];
+    const keywords = fields.keywords || fields['關鍵詞'];
+    const collocates = fields.collocates || fields['搭配詞'];
+    if (!village && !keywords && !collocates && !url) return;
+
+    popup.dataset.m2Shown = 'yes';
+    title.textContent = village || '村落田野筆記';
+    content.replaceChildren();
+
+    const details = document.createElement('dl');
+    for (const [label, value] of [['關鍵詞', keywords], ['搭配詞', collocates]]) {
+      if (!value) continue;
+      const dt = document.createElement('dt');
+      const dd = document.createElement('dd');
+      dt.textContent = label;
+      dd.textContent = value;
+      details.append(dt, dd);
+    }
+    content.append(details);
+
+    if (url) {
+      const heading = document.createElement('h3');
+      heading.textContent = '詞語共現網絡';
+      const frame = document.createElement('iframe');
+      frame.title = (village || '村落') + '的 VOSviewer 共現網絡';
+      frame.src = url;
+      frame.allowFullscreen = true;
+
+      const link = document.createElement('a');
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = '另開大圖';
+      content.append(heading, frame, link);
+    }
+
+    popup.closest('.leaflet-popup')?.classList.add('m2-in-sidebar');
+    layout.querySelector('#m2-sidebar').scrollTop = 0;
+  }
+
+  new MutationObserver(updateSidebar).observe(mapNode, {
+    childList: true,
+    subtree: true
+  });
+  updateSidebar();
+
+  requestAnimationFrame(() => {
+    if (typeof map !== 'undefined' && typeof map.invalidateSize === 'function') {
+      map.invalidateSize();
+    } else {
+      window.dispatchEvent(new Event('resize'));
+    }
+  });
+})();
+</script>
 	</body>
 </html>
