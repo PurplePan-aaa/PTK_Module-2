@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1992 東涌村落｜田野筆記</title>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #203f57;
+      --ink-soft: #486679;
+      --serif: "Songti TC", "Noto Serif TC", "PMingLiU", serif;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: radial-gradient(ellipse at 50% 12%, #f0f8fc, #c0dced 75%);
+      font-family: var(--serif);
+    }
+
+    /* 開場：白信封 */
+    .intro {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: 20px;
+      padding: 76px 20px 32px;
+    }
+
+    .envelope {
+      position: relative;
+      isolation: isolate;
+      width: min(390px, calc(100vw - 48px));
+      aspect-ratio: 1.65;
+      padding: 0;
+      border: 0;
+      border-radius: 6px;
+      background: #e7edf1;
+      color: var(--ink);
+      font: inherit;
+      cursor: pointer;
+      perspective: 900px;
+      box-shadow: 0 24px 60px #31577438;
+    }
+
+    .envelope:focus-visible {
+      outline: 3px solid #264e6b;
+      outline-offset: 7px;
+    }
+
+    .letter {
+      position: absolute;
+      inset: 9% 7% 7%;
+      z-index: 1;
+      display: grid;
+      align-content: start;
+      justify-items: center;
+      gap: 8px;
+      padding: 20px 8px 0;
+      border: 1px solid #e3e9ee;
+      background: #fffef9;
+      box-shadow: 0 3px 14px #31577418;
+      transition: transform 620ms 240ms ease;
+    }
+
+    .letter span:last-child {
+      font-size: clamp(13px, 3.5vw, 18px);
+    }
+
+    .pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      border-radius: inherit;
+      background: linear-gradient(145deg, #fff, #f3f6f9);
+      clip-path: polygon(0 0, 50% 46%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .flap {
+      position: absolute;
+      inset: 0 0 auto;
+      height: 48%;
+      z-index: 3;
+      background: #fff;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 480ms ease;
+      backface-visibility: visible;
+    }
+
+    .address {
+      position: absolute;
+      inset: 47% 10px 0;
+      z-index: 4;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: 7px;
+    }
+
+    .address strong {
+      font-size: clamp(22px, 6vw, 32px);
+      letter-spacing: .06em;
+    }
+
+    .address span, .eyebrow {
+      letter-spacing: .2em;
+      color: var(--ink-soft);
+    }
+
+    .hint { margin: 0; color: var(--ink-soft); }
+
+    .opening .flap {
+      transform: rotateX(176deg);
+      z-index: 0;
+    }
+
+    .opening .letter { transform: translateY(-53%); }
+
+    /* 地圖介面：淺藍色大窗 */
+    .exhibit {
+      width: min(1320px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 24px 0;
+    }
+
+    .exhibit.entering { animation: enter 500ms ease both; }
+
+    @keyframes enter {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow { margin: 0 0 6px; font-size: 13px; }
+    h1 { margin: 0 0 8px; font-size: clamp(24px, 4vw, 42px); }
+    .caption { margin: 0 0 16px; color: var(--ink-soft); }
+
+    .map-window {
+      padding: clamp(6px, 1.4vw, 16px);
+      border: 1px solid #a9cadf;
+      border-radius: 22px;
+      background: #e9f5fc;
+      box-shadow: 0 14px 45px #31577424;
+    }
+
+    .map-window iframe {
+      display: block;
+      width: 100%;
+      height: clamp(360px, 74vh, 880px);
+      border: 0;
+      border-radius: 12px;
+      background: #deedf7;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .flap, .letter { transition: none; }
+      .exhibit.entering { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="intro" id="intro" aria-label="展覽開場">
+      <button class="envelope" id="open-letter" type="button"
+              aria-label="打開 1992 東涌村落田野筆記"
+              aria-controls="exhibit">
+        <span class="letter" aria-hidden="true">
+          <span>一九九二 · 東涌</span>
+          <span>沿着筆記，走回村落。</span>
+        </span>
+        <span class="pocket" aria-hidden="true"></span>
+        <span class="flap" aria-hidden="true"></span>
+        <span class="address" aria-hidden="true">
+          <strong>1992 東涌村落</strong>
+          <span>田野筆記</span>
+        </span>
+      </button>
+      <p class="hint">點一下，拆開這封信</p>
+    </section>
+
+    <section class="exhibit" id="exhibit" aria-labelledby="map-title" hidden>
+      <p class="eyebrow">MODULE 2 · 東涌七村</p>
+      <h1 id="map-title" tabindex="-1">從田野筆記到數位村落地圖</h1>
+      <p class="caption">點選村落，讀取關鍵詞、搭配詞與共現網絡。</p>
+      <div class="map-window">
+        <iframe id="village-map" title="1992 東涌七村互動地圖"
+                allowfullscreen></iframe>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const openLetter = document.getElementById('open-letter');
+    const intro = document.getElementById('intro');
+    const exhibit = document.getElementById('exhibit');
+
+    openLetter.addEventListener('click', () => {
+      openLetter.disabled = true;
+      openLetter.classList.add('opening');
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      setTimeout(() => {
+        intro.hidden = true;
+        exhibit.hidden = false;
+        exhibit.classList.add('entering');
+        document.getElementById('village-map').src = './map.html';
+        document.getElementById('map-title').focus();
+      }, reducedMotion ? 0 : 900);
+    });
+  </script>
+</body>
+</html>
